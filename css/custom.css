@@ -1,0 +1,15 @@
+.titulo {
+    text-align: center;
+}
+
+.comments-container {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: row;
+    padding-top: 4rem;
+}
+
+.comments {
+    text-align: center;
+}
