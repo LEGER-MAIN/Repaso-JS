@@ -60,6 +60,47 @@ const consultarAPI2 = async () => {
 
 consultarAPI2()
 
+const consultarAPI3 = async () => {
+    try {
+        const start = performance.now()
+
+        const [response, response2, response3] = await Promise.all([fetch(url), fetch(url2), fetch(url3)])
+
+        const [data, data2, data3] = await Promise.all([response.json(), response2.json(), response3.json()])
+
+        console.log(data, data2, data3)
+
+        const end = performance.now()
+        console.log(`El resultado de la TERCERA función es: ${end - start} ms`)
+    } catch (error) {
+        console.log(error)
+    }
+}
+
+consultarAPI3()
+
+const consultarAPI4 = async () => {
+    try {
+        const start = performance.now()
+        
+        const response = await fetch(url)
+
+        const data = await response.json()
+
+        const end = performance.now()
+
+        console.log(`El resultado de la CUARTA función es: ${end - start} ms`)
+
+        console.log(data)
+    } catch (error) {
+        console.log(data)
+    }
+}
+
+consultarAPI4()
+
+
+
 // 1) Crea la funcion asincrona
 // 2) Bajo un try crea la variable response que hace el fetch
 // 3) Tira la excepcion en caso de url mal escrita
